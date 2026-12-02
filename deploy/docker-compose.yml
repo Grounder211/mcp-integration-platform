@@ -1,0 +1,51 @@
+# Run from repo root: docker compose -f deploy/docker-compose.yml up --build
+# All integrations default to MOCK; no real credentials required. Cost: $0.
+services:
+  backend:
+    build: { context: .., dockerfile: backend/Dockerfile }
+    environment:
+      GITHUB_MODE: mock
+      GMAIL_MODE: mock
+      GDRIVE_MODE: mock
+      REST_API_MODE: mock
+      POSTGRES_MODE: ${POSTGRES_MODE:-mock}
+      LLM_PROVIDER: mock
+      # demo-only secrets; override via .env for anything non-local
+      JWT_SECRET: ${JWT_SECRET:-dev-only-demo-secret-0123456789abcdef-not-for-prod}
+      SEED_VIEWER_PASSWORD: ${SEED_VIEWER_PASSWORD:-viewer-demo}
+      SEED_ANALYST_PASSWORD: ${SEED_ANALYST_PASSWORD:-analyst-demo}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-admin-demo}
+      POSTGRES_DSN: postgresql://mcp_ro:mcp_ro_pw@postgres:5432/appdb
+    depends_on: [postgres]
+    ports: ["8010:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/healthz',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 15s
+  frontend:
+    build: { context: .., dockerfile: frontend/Dockerfile }
+    depends_on:
+      backend: { condition: service_healthy }
+    ports: ["8080:80"]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres-admin-demo
+      POSTGRES_DB: appdb
+    volumes:
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]

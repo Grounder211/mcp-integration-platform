@@ -1,0 +1,7 @@
+mcp>=1.2,<2
+pydantic>=2
+httpx
+pyyaml
+fastapi
+uvicorn
+psycopg[binary]>=3.1

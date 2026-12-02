@@ -1,0 +1,7 @@
+{"tool": "github_list_repos", "ok": true, "latency_ms": 4.0, "attempts": 1, "flagged": false, "event": "tool_call", "trace_id": "c2923b6133f6503368620117f7b76c43", "request_id": "f3270b083ccb4fdc8e5331c5f5cac49d", "level": "info", "timestamp": "2026-12-02T22:28:11.669428Z"}
+{"event": "login_failed", "trace_id": "24ff71af329019a1410c293f6defc278", "request_id": "2d46c4a3c6424bb9bc6ced231373f115", "level": "warning", "timestamp": "2026-12-02T22:28:11.691378Z"}
+tools(viewer): ['github_list_repos', 'github_list_issues', 'github_list_prs', 'pg_list_queries', 'api_get_customers']
+viewer repos: 200 {'reply': 'github_list_repos: [{"n":"acme/api","d":"Core API","st":42,"lang":"Python"},{"n":"acme/web","d":"Web frontend","st":17,"lang":"TypeScript"},{"n":"acme/infra","d":"Terraform modules","st":5,"lang":"HCL"}]', 'steps': [{'tool': 'github_list_repos', 'args': {}, 'status': 'ok', 'latency_ms': 4
+viewer draft: 200 {'reply': 'gmail_create_draft: not permitted for your role.', 'steps': [{'tool': 'gmail_create_draft', 'args': {}, 'status': 'denied', 'latency_ms': 0.0, 'detail': 'denied by policy'}], 'pending_approval_ids': [], 'tokens': {'in': 0, 'out': 0, 'cost_usd': 0.0}}
+analyst draft: 200 {'reply': 'gmail_create_draft: queued for human approval (id 6dbb99e8471d); nothing was created yet.', 'steps': [{'tool': 'gmail_create_draft', 'args': {'to': 'bob@x.com', 'subject': 'hi'}, 'status': 'pending_approval', 'latency_ms': 0.0, 'approval_id': '6dbb99e8471d'}], 'pending_approval_ids': ['6d
+bad login: 401

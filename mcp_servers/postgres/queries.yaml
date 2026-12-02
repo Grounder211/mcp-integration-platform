@@ -1,0 +1,14 @@
+# Named, parameterized, read-only queries. No free-form SQL is ever accepted.
+queries:
+  customers_by_country:
+    description: Customers in a country (2-letter code)
+    sql: "SELECT id, name, country FROM customers WHERE country = %(country)s ORDER BY id LIMIT 20"
+    params: {country: {type: str, pattern: "^[A-Za-z]{2}$"}}
+  recent_orders:
+    description: Most recent orders (limit 1-20)
+    sql: "SELECT id, customer_id, total, status FROM orders ORDER BY id DESC LIMIT %(limit)s"
+    params: {limit: {type: int, min: 1, max: 20}}
+  order_totals_by_status:
+    description: Order count and revenue per status
+    sql: "SELECT status, count(*) AS n, sum(total) AS revenue FROM orders GROUP BY status ORDER BY status"
+    params: {}

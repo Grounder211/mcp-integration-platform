@@ -1,0 +1,21 @@
+[project]
+name = "mcp-gateway"
+version = "0.1.0"
+description = "Secure MCP gateway + LangGraph agent"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi", "uvicorn", "pyjwt", "bcrypt", "pydantic-settings", "pyyaml",
+  "langgraph", "prometheus-client", "opentelemetry-api", "opentelemetry-sdk",
+  "structlog", "google-genai", "httpx", "mcp<2",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "httpx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+
+[tool.uv]
+package = false

@@ -1,0 +1,36 @@
+# role -> tool -> allow | approve | deny. Anything unlisted is denied.
+# Write tools can never be "allow" (enforced in code); gmail_create_draft needs approval.
+default: deny
+approvers: [admin, analyst]
+roles:
+  viewer:
+    github_list_repos: allow
+    github_list_issues: allow
+    github_list_prs: allow
+    pg_list_queries: allow
+    api_get_customers: allow
+    gmail_create_draft: deny
+  analyst:
+    github_list_repos: allow
+    github_list_issues: allow
+    github_list_prs: allow
+    pg_list_queries: allow
+    pg_run_named_query: allow
+    drive_search: allow
+    drive_read: allow
+    gmail_search: allow
+    api_get_customers: allow
+    api_get_orders: allow
+    gmail_create_draft: approve
+  admin:
+    github_list_repos: allow
+    github_list_issues: allow
+    github_list_prs: allow
+    pg_list_queries: allow
+    pg_run_named_query: allow
+    drive_search: allow
+    drive_read: allow
+    gmail_search: allow
+    api_get_customers: allow
+    api_get_orders: allow
+    gmail_create_draft: approve

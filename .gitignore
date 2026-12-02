@@ -1,0 +1,10 @@
+.env
+*.db
+data/
+.venv*/
+node_modules/
+drafts.mock.jsonl
+__pycache__/
+dist/
+*.tsbuildinfo
+.pytest_cache/
